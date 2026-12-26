@@ -45,6 +45,12 @@ export class MatchWSClient {
     }
   }
 
+  sendReaction(emoji: string): void {
+    if (this.ws && this.ws.readyState === WebSocket.OPEN) {
+      this.ws.send(JSON.stringify({ type: "reaction", emoji }));
+    }
+  }
+
   disconnect(): void {
     this.closedByUser = true;
     if (this.reconnectTimer) {

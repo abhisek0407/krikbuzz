@@ -86,6 +86,15 @@ export interface BowlerStats {
   economy: number;
 }
 
+export interface FallOfWicket {
+  wicket: number;
+  score: string;
+  batter: string;
+  bowler: string;
+  type: string;
+  over: string;
+}
+
 export interface MatchScoreboard {
   matchId: string;
   title: string;
@@ -128,6 +137,8 @@ export interface MatchScoreboard {
       extras: { wide: number; noball: number; bye: number; legbye: number; total: number };
       batters: BatterStats[];
       bowlers: BowlerStats[];
+      fallOfWickets?: FallOfWicket[];
+      runsByOver?: Record<string, number>;
     }
   >;
 }
@@ -186,6 +197,7 @@ export type WSEvent =
   | BallEvent
   | CommentaryEvent
   | ChatMessage
+  | { type: "reaction"; matchId: string; emoji: string }
   | { type: "leaderboard_update"; matchId: string; innings: number; over: number; actualRuns: number; scoredCount: number }
   | { type: "innings_summary"; matchId: string; roundNumber: number; innings: number; summary: string; highlights: string[] }
   | { type: "round_reset"; matchId: string; roundNumber: number }

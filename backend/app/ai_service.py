@@ -100,9 +100,11 @@ def deterministic_ask_fallback(question: str, facts: dict[str, Any]) -> tuple[st
     if any(k in q for k in ("top scorer", "highest scorer", "most runs", "leading run")):
         top = facts.get("overallTopScorer") or inn.get("topScorer")
         if top:
+            f = top["fours"]
+            sx = top["sixes"]
             return (
                 f"{top['name']} is the top scorer with {top['runs']} runs off {top['balls']} balls "
-                f"({top['fours']} fours, {top['sixes']} sixes, SR {top['strikeRate']}).",
+                f"({f} four{'s' if f != 1 else ''}, {sx} six{'es' if sx != 1 else ''}, SR {top['strikeRate']}).",
                 False,
             )
     if any(k in q for k in ("best bowler", "most wickets", "leading wicket", "top bowler")):

@@ -12,9 +12,13 @@ from fastapi.staticfiles import StaticFiles
 from app.config import get_settings
 from app.cricket import serialize_ball
 from app.db import db, seed_initial_data
+from app.rate_limit import SlidingWindowRateLimiter
 from app.routes import admin, ask, auth, chat, matches, predictions, voice
 from app.simulator import simulator
 from app.ws_hub import ws_hub
+
+ALLOWED_REACTIONS = {"🔥", "6️⃣", "👏", "😱", "🏏", "🎉"}
+reaction_rate_limiter = SlidingWindowRateLimiter(max_requests=12, window_seconds=5)
 
 logging.basicConfig(
     level=logging.INFO,
@@ -120,6 +124,15 @@ async def websocket_endpoint(
                 ws_hub.update_preferences(conn, lang=msg.get("lang"), voice=msg.get("voice"))
             elif msg_type == "ping":
                 await websocket.send_text(json.dumps({"type": "pong"}))
+            elif msg_type == "reaction":
+                emoji = str(msg.get("emoji") or "")
+                if emoji in ALLOWED_REACTIONS:
+                    allowed, _ = reaction_rate_limiter.check(f"react:{id(conn)}")
+                    if allowed:
+                        await ws_hub.broadcast_event(
+                            match_id,
+                            {"type": "reaction", "matchId": match_id, "emoji": emoji},
+                        )
     except WebSocketDisconnect:
         pass
     except Exception as exc:

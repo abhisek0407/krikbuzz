@@ -185,3 +185,22 @@ html.light input::placeholder {
 html.light ::-webkit-scrollbar-thumb {
   background: #cbd5e1;
 }
+
+@keyframes floatUp {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.7);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(-28px) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-220px) scale(0.95);
+  }
+}
+
+.animate-float-up {
+  animation: floatUp 2.2s ease-out forwards;
+}

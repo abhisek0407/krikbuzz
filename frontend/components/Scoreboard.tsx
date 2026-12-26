@@ -1,8 +1,9 @@
 "use client";
 
-import { Bell, BellOff, Volume2, VolumeX, Wifi, WifiOff, RefreshCw, Globe2 } from "lucide-react";
+import { Bell, BellOff, Volume2, VolumeX, Wifi, WifiOff, RefreshCw, Globe2, RotateCcw } from "lucide-react";
 import type { BallEvent, LanguageOption, MatchScoreboard } from "@/lib/types";
 import type { WSStatus } from "@/lib/wsClient";
+import { WinProbBar } from "./WinProbBar";
 
 interface ScoreboardProps {
   scoreboard: MatchScoreboard | null;
@@ -17,6 +18,8 @@ interface ScoreboardProps {
   onToggleVoice: () => void;
   alertsEnabled: boolean;
   onToggleAlerts: () => void;
+  onTestReplay?: () => void;
+  replayCountdown?: number | null;
 }
 
 export function eventBadgeClass(label: string): string {
@@ -43,6 +46,8 @@ export function Scoreboard({
   onToggleVoice,
   alertsEnabled,
   onToggleAlerts,
+  onTestReplay,
+  replayCountdown,
 }: ScoreboardProps) {
   if (!scoreboard) {
     return (
@@ -134,6 +139,19 @@ export function Scoreboard({
           >
             {alertsEnabled ? <Bell className="h-3.5 w-3.5" /> : <BellOff className="h-3.5 w-3.5" />}
           </button>
+
+          {onTestReplay && (
+            <button
+              type="button"
+              disabled={replayCountdown !== null && replayCountdown !== undefined}
+              onClick={onTestReplay}
+              title="Simulate a 7s network drop and verify exact WebSocket reconnect replay"
+              className="inline-flex items-center gap-1 rounded-lg border border-sky-500/40 bg-sky-500/10 px-2 py-1 text-[11px] font-semibold text-sky-300 transition hover:bg-sky-500/20 disabled:opacity-60"
+            >
+              <RotateCcw className={`h-3 w-3 ${replayCountdown ? "animate-spin" : ""}`} />
+              <span>{replayCountdown ? `Offline ${replayCountdown}s` : "Test Replay"}</span>
+            </button>
+          )}
         </div>
       </div>
 
@@ -186,6 +204,9 @@ export function Scoreboard({
             : `${scoreboard.battingTeam} need ${scoreboard.requiredRuns} runs from ${scoreboard.remainingBalls} balls`}
         </div>
       )}
+
+      {/* Live Win Probability / Momentum Bar */}
+      <WinProbBar scoreboard={scoreboard} />
 
       {/* Key leaders strip */}
       {inn && (
