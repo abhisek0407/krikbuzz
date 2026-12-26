@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  /* Dark stadium surface tokens (RGB triplets for Tailwind alpha support) */
+  --stadium-950: 7 11 16;
+  --stadium-900: 13 20 29;
+  --stadium-800: 21 31 44;
+  --stadium-700: 31 45 64;
+}
+
+html.light {
+  color-scheme: light;
+  --stadium-950: 244 247 245;
+  --stadium-900: 255 255 255;
+  --stadium-800: 235 241 238;
+  --stadium-700: 203 213 225;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  @apply bg-stadium-950 text-slate-100 antialiased transition-colors duration-200;
+  overflow-x: hidden;
+}
+
+/* Light-mode readable contrast overrides (preserving white text on solid accent buttons/badges) */
+html.light body {
+  color: #0f172a;
+}
+
+html.light .text-slate-100,
+html.light .text-slate-200 {
+  color: #1e293b;
+}
+
+html.light .text-slate-300 {
+  color: #334155;
+}
+
+html.light .text-slate-400 {
+  color: #475569;
+}
+
+html.light .text-slate-500 {
+  color: #64748b;
+}
+
+/* Switch heading/body text-white to dark slate in light mode, EXCEPT inside solid colored accents */
+html.light .text-white {
+  color: #0f172a;
+}
+
+html.light .bg-pitch-600,
+html.light .bg-pitch-700,
+html.light .bg-emerald-600,
+html.light .bg-red-600,
+html.light .bg-sky-600,
+html.light .bg-sky-600\/80,
+html.light .bg-slate-700,
+html.light .from-pitch-500,
+html.light .bg-red-600\/90 {
+  color: #ffffff !important;
+}
+
+html.light .bg-pitch-600 .text-white,
+html.light .bg-pitch-700 .text-white,
+html.light .bg-emerald-600 .text-white,
+html.light .bg-red-600 .text-white,
+html.light .bg-sky-600 .text-white,
+html.light .bg-red-600\/90 .text-white,
+html.light .from-pitch-500 .text-white,
+html.light .bg-pitch-600.text-white,
+html.light .bg-pitch-700.text-white,
+html.light .bg-emerald-600.text-white,
+html.light .bg-red-600.text-white,
+html.light .bg-sky-600.text-white,
+html.light .bg-slate-700.text-white {
+  color: #ffffff !important;
+}
+
+html.light .bg-pitch-500.text-slate-950,
+html.light .bg-amber-500.text-slate-950 {
+  color: #020617 !important;
+}
+
+html.light .bg-slate-800 {
+  background-color: #e2e8f0;
+  color: #1e293b;
+}
+
+html.light .bg-slate-800.text-slate-300 {
+  color: #334155;
+}
+
+/* Soften dark borders in light mode */
+html.light .border-slate-800,
+html.light .border-slate-800\/90,
+html.light .border-slate-800\/80,
+html.light .border-slate-700,
+html.light .border-slate-700\/80,
+html.light .border-slate-700\/70,
+html.light .border-slate-600 {
+  border-color: #cbd5e1;
+}
+
+html.light .divide-slate-800 > :not([hidden]) ~ :not([hidden]),
+html.light .divide-slate-800\/80 > :not([hidden]) ~ :not([hidden]),
+html.light .divide-slate-800\/70 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #e2e8f0;
+}
+
+/* Refresh pitch gradient hero/scoreboard surfaces for crisp daylight feel */
+html.light .from-pitch-950,
+html.light .from-pitch-950\/60 {
+  --tw-gradient-from: #ecfdf5 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(236 253 245 / 0) var(--tw-gradient-to-position);
+}
+
+html.light .bg-pitch-950\/60,
+html.light .bg-pitch-950\/50,
+html.light .bg-pitch-900\/25 {
+  background-color: #ecfdf5;
+}
+
+html.light .bg-pitch-700\/25,
+html.light .bg-pitch-600\/30 {
+  background-color: #d1fae5;
+}
+
+/* High-contrast accent text colors on light backgrounds */
+html.light .text-pitch-200,
+html.light .text-pitch-300,
+html.light .text-pitch-400 {
+  color: #047857;
+}
+
+html.light .text-emerald-200,
+html.light .text-emerald-300,
+html.light .text-emerald-400 {
+  color: #047857;
+}
+
+html.light .text-amber-200,
+html.light .text-amber-300,
+html.light .text-amber-400 {
+  color: #b45309;
+}
+
+html.light .text-sky-200,
+html.light .text-sky-300 {
+  color: #0369a1;
+}
+
+html.light .text-red-200,
+html.light .text-red-300 {
+  color: #b91c1c;
+}
+
+/* Better readability for white placeholder text in light mode */
+html.light input::placeholder {
+  color: #64748b;
+}
+
+/* Crisp custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 9999px;
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+}
