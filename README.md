@@ -162,7 +162,7 @@ Additional endpoints: `GET /api/auth/me`, `PATCH /api/auth/profile`, `POST /api/
 - **Sarvam AI:** `sarvam-translate:v1` (with digit-preservation checks), `bulbul:v3` TTS (`shubh` speaker, shared LRU audio cache), and `saaras:v4` STT (`codemix` mode for Hinglish/Indian-language voice queries).
 
 ### AI-Assisted Development Log
-- Used an AI coding assistant (Antigravity) during Round 2 to accelerate scaffolding, architecture planning, component implementation, Docker/Render configuration, debugging, and documentation.
+- Used an AI coding assistant during Round 2 to accelerate scaffolding,Docker/Render configuration, debugging, and documentation.
 - Key engineering reviews and live debugging fixes performed & verified against real containers and Render production:
   - Fixed `TypeError: unhashable type: 'ClientConnection'` on WebSocket registration (`@dataclass(eq=False)` + regression test).
   - Updated Groq models after verifying live `/v1/models` availability (`qwen/qwen3.8-27b`, avoiding empty reasoning output from `openai/gpt-oss-20b` and `404` on retired Llama model IDs).
